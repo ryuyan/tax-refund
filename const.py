@@ -1,0 +1,4 @@
+PREDICT_URL = "https://192.168.86.57:5001/predict"
+IRS_URL = "https://192.168.86.57:5002/irs_data"
+DEFAULT_PROCESSING_TIME = 24 #days
+REFRESH_INTERVAL = 60 #seconds

@@ -1,0 +1,16 @@
+{
+    "federal":
+    [
+        {
+        "user_id":1,
+        "refund_status":3
+        }
+    ],
+    "ca":
+    [
+        {
+        "user_id":1,
+        "refund_status":1
+        }
+    ]
+}

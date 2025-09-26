@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Refund Status</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Tax Return Filing Date/Time</th>
+            <th>Federal/State</th>
+            <th>Refund Status</th>
+            <th>Last Update At</th>
+            <th>Estimated Processing Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for data in refund_data %}
+        <tr id='row-{{data.user_id}}-{{data.tax_year}}-{{data.state}}'>
+            <td>{{ data.filed_at}}</td>
+            <td>{{ data.state }}</td>
+            <td class="refund_status">Loading</td>
+            <td class="last_modified_at">Loading</td>
+            {% if data.refund_status != 3 %}
+            <td class="estimation">{{ data.processing_time }} Hours</td>
+            {% else %}
+            <td class="estimation">Completed</td>
+            {% endif %}
+            <td></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+function getStatusText(code) {
+  const statusMap = {
+    0: "Pending",
+    1: "Processing",
+    2: "Rejected",
+    3: "Completed"
+  };
+  return statusMap[code] || "Unknown Status";
+}
+async function updateRefundStatus(user_id, tax_year, state) {
+    try {
+        const response = await fetch(`/ajax_refund_status?state=${state}`);
+        if (!response.ok) {
+            throw new Error("Network response was not ok " + response.statusText);
+        }
+        const data = await response.json();
+
+        // Find the row by ID
+        const row = document.getElementById(`row-${user_id}-${tax_year}-${state}`);
+        if (row) {
+            row.querySelector(".refund_status").innerText = getStatusText(data.refund_status);
+            const localTime = new Date(data.last_modified_at);
+            row.querySelector(".last_modified_at").innerText = localTime.toLocaleString();
+            if (data.refund_status == 3){
+                row.querySelector(".estimation").innerText = "Completed";
+            }
+        }
+    } catch (error) {
+        console.error("Error fetching refund status:", error);
+    }
+}
+
+// Example: update both rows on page load
+window.onload = function() {
+    updateRefundStatus(1, 2024, "CA");
+    updateRefundStatus(1, 2024, "FEDERAL");
+};
+</script>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+    th {
+        background: #f4f4f4;
+        font-weight: bold;
+    }
+    tr:nth-child(even) {
+        background: #fafafa;
+    }
+</style>
+{% endblock %}
