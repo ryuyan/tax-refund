@@ -106,6 +106,8 @@ def refund():
             #    thread.start()
             if record.processing_time is None or record.processing_time == 0:            
                 data["processing_time"] = get_estimated_processing_time(tax_return, record.state)
+            completion_date = record.filed_at + timedelta(days=data["processing_time"])
+            data["estimated_completion_date"] = completion_date.strftime("%-m/%-d/%Y")
             refund_data.append(data)
             
     return render_template("refund.html", refund_data=refund_data)
@@ -306,4 +308,4 @@ if __name__ == '__main__':
     #http_server = WSGIServer(('0.0.0.0', 5000), app)
     #http_server.serve_forever()
     #app.run(host='0.0.0.0', port=5000)
-    app.run(host='0.0.0.0', port=5000, ssl_context=('cert.pem', 'key.pem'))
+    app.run(host='0.0.0.0', port=5000, ssl_context=('cert/cert.pem', 'cert/key.pem'))

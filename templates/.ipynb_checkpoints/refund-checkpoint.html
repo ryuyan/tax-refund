@@ -9,7 +9,7 @@
             <th>Federal/State</th>
             <th>Refund Status</th>
             <th>Last Update At</th>
-            <th>Estimated Processing Time</th>
+            <th>Estimated Completion Date</th>
         </tr>
     </thead>
     <tbody>
@@ -20,7 +20,7 @@
             <td class="refund_status">Loading</td>
             <td class="last_modified_at">Loading</td>
             {% if data.refund_status != 3 %}
-            <td class="estimation">{{ data.processing_time }} Hours</td>
+            <td class="estimation">{{ data.estimated_completion_date }}</td>
             {% else %}
             <td class="estimation">Completed</td>
             {% endif %}

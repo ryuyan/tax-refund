@@ -23,4 +23,4 @@ def update_irs_data():
     return jsonify({"update": "SUCCESS"})
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5002, ssl_context=('cert.pem', 'key.pem'))
+    app.run(host='0.0.0.0', port=5002, ssl_context=('cert/cert.pem', 'cert/key.pem'))
